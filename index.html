@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ドンピシャ11.11</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: grid;
+            place-items: center;
+            min-height: 200px; /* 最小の高さを設定 */
+            
+            /* ★↓ここから背景画像の設定を追加↓★ */
+
+            /* 'background.jpg'の部分を、あなたが使いたい画像ファイル名に変更してください */
+            /* 画像は index.html と同じフォルダに置いてください */
+            background-image: url('background.jpg'); 
+            
+            background-size: cover; /* 画面全体を覆うように拡大・縮小 */
+            background-position: center; /* 画像を中央に配置 */
+            background-repeat: no-repeat; /* 画像の繰り返しを禁止 */
+            min-height: 100vh; /* ★画面全体の高さを確保 */
+
+            /* ★↑ここまで背景画像の追加↑★ */
+
+            /* background-color: #f4f4f4; */ /* ← 背景画像を使うため、これは不要 */
+        }
+        
+        .container {
+            text-align: center;
+            padding: 20px;
+            /* ★変更点：背景を少し透明な白にして、文字を読みやすくする */
+            background-color: rgba(255, 255, 255, 0.9); 
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        /* ストップウォッチの表示領域 */
+        #stopwatch {
+            font-size: 6.0em;
+            font-family: monospace;
+            color: #333;
+            margin: 15px 0;
+            height: 5.4rem; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            overflow: hidden;
+        }
+        
+        /* 3秒後に表示するメッセージ用のスタイル */
+        #stopwatch.prompt-message {
+            font-size: 3.2em;
+            font-family: sans-serif;
+            font-weight: bold;
+            color: #d9534f; /* 赤色 */
+            padding: 0 10px;
+        }
+
+        /* 結果表示領域 */
+        #result {
+            font-size: 4em; 
+            color: #d9534f;
+            font-weight: bold;
+            margin-top: 10px;
+            height: 3.0em;
+        }
+        
+        button {
+            font-size: 2em;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        /* ★↓ここからスマホ用設定を追加↓★ */
+
+        /* 画面幅が 600px 以下のとき（スマホやタブレット縦向き）*/
+        @media (max-width: 600px) {
+            
+            /* ★コンテナの余白を少し減らす */
+            .container {
+                padding: 15px;
+            }
+
+            /* ★タイム表示の文字を小さくする */
+            #stopwatch {
+                font-size: 3.5em; /* 4.5em から小さく */
+                height: 4.2rem; /* 高さも調整 */
+            }
+
+            /* ★メッセージの文字を小さくする */
+            #stopwatch.prompt-message {
+                font-size: 1.2em; /* 1.6em から小さく */
+            }
+
+            /* ★結果表示の文字を小さくする */
+            #result {
+                font-size: 1.5em; /* 2em から小さく */
+            }
+
+            /* ★ボタンの文字サイズを少し大きくして押しやすく */
+            button {
+                font-size: 1.1em;
+            }
+        }
+        /* ★↑ここまでスマホ用設定↑★ */
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>ドンピシャ11.11</h1>
+        <div id="stopwatch">0.00</div>
+        <button id="controlButton">スタート</button>
+        <div id="result">スペースキーでスタート</div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
